@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пів року разом — Юлічка та Санічка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Marck+Script&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pink-1: #ffeef4;
+      --bg-pink-2: #ffd8e7;
+      --bg-pink-3: #ffbfd8;
+      --paper: #fffdf9;
+      --paper-warm: #fff4f8;
+      --ink: #3b232d;
+      --muted: #7d5666;
+      --accent: #e63973;
+      --accent-dark: #b81d52;
+      --accent-soft: rgba(230, 57, 115, 0.14);
+      --stitch: #d45d87;
+      --shadow: 0 18px 45px rgba(133, 36, 72, 0.14);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      font-family: 'Nunito', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 165, 202, 0.52) 0%, transparent 42%),
+        radial-gradient(circle at 86% 14%, rgba(255, 204, 224, 0.72) 0%, transparent 45%),
+        radial-gradient(circle at 82% 86%, rgba(255, 152, 194, 0.45) 0%, transparent 46%),
+        radial-gradient(circle at 22% 84%, rgba(255, 219, 234, 0.75) 0%, transparent 44%),
+        linear-gradient(155deg, var(--bg-pink-1) 0%, var(--bg-pink-2) 52%, var(--bg-pink-3) 100%);
+      user-select: none;
+    }
+
+    .watercolor-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 47% 53% 62% 38% / 44% 39% 61% 56%;
+      filter: blur(22px);
+      opacity: 0.55;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+
+    .blob.b1 { width: 290px; height: 260px; top: -50px; left: -60px; background: #ff9ec4; }
+    .blob.b2 { width: 340px; height: 300px; top: 12%; right: -90px; background: #ffc2da; animation-delay: -3s; }
+    .blob.b3 { width: 320px; height: 280px; bottom: -70px; left: 14%; background: #ffa8cb; animation-delay: -7s; }
+    .blob.b4 { width: 260px; height: 250px; bottom: 8%; right: -50px; background: #ff8ab9; animation-delay: -10s; }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { transform: translate(18px, -16px) rotate(9deg) scale(1.06); }
+    }
+
+    .kiss-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .kiss-stamp {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0.22;
+      filter: hue-rotate(-10deg) saturate(1.2);
+      animation: kissDrift 9s ease-in-out infinite;
+    }
+
+    @keyframes kissDrift {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, -12deg)) scale(1); }
+      50% { transform: translateY(-10px) rotate(calc(var(--rot, -12deg) + 7deg)) scale(1.06); }
+    }
+
+    /* Top bar navigation only */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(255, 250, 252, 0.84);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px dashed rgba(212, 93, 135, 0.45);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .step-dot-btn {
+      border: 1.5px solid rgba(230, 57, 115, 0.35);
+      background: #fff;
+      color: var(--muted);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .step-dot-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .step-dot-btn.active {
+      background: linear-gradient(135deg, #ff5c93, var(--accent-dark));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 5px 14px rgba(214, 36, 95, 0.28);
+    }
+
+    .nav-arrows {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      border-radius: 999px;
+      transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease, opacity 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6399, var(--accent-dark));
+      color: #fff;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      box-shadow: 0 8px 20px rgba(216, 36, 96, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 11px 24px rgba(216, 36, 96, 0.36);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--accent-dark);
+      border: 1.5px solid rgba(230, 57, 115, 0.35);
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      box-shadow: 0 4px 12px rgba(145, 42, 79, 0.08);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #fff5f8;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Screens container: no scroll */
+    .stage-viewport {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: calc(100% - 56px);
+      margin-top: 56px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 1080px;
+      height: 100%;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(230, 57, 115, 0.35) transparent;
+      padding: 8px 6px 24px;
+      animation: screenReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    @keyframes screenReveal {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Timer card */
+    .timer-banner {
+      width: 100%;
+      max-width: 780px;
+      background: rgba(255, 253, 249, 0.9);
+      border: 2px dashed var(--stitch);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .timer-title {
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      line-height: 1.1;
+    }
+
+    .timer-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .time-box {
+      background: linear-gradient(180deg, #fff8fa, #ffe6f0);
+      border: 1px solid rgba(230, 57, 115, 0.22);
+      border-radius: 14px;
+      padding: 8px 4px;
+    }
+
+    .time-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      line-height: 1.15;
+    }
+
+    .time-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* 3D Handmade Card */
+    .card-stage {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .handmade-card-shell {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      min-height: 360px;
+      perspective: 1500px;
+      transition: max-width 0.45s ease, min-height 0.45s ease;
+    }
+
+    .handmade-card-shell.is-open {
+      max-width: 720px;
+      min-height: 520px;
+    }
+
+    .card-cover {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 165, 202, 0.55), transparent 55%),
+        radial-gradient(circle at 82% 78%, rgba(255, 138, 185, 0.45), transparent 58%),
+        linear-gradient(155deg, #fff5f9 0%, #ffe0ec 100%);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 20px 45px rgba(154, 36, 80, 0.2), inset 0 0 0 2px rgba(255, 255, 255, 0.75);
+      cursor: pointer;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      overflow: hidden;
+    }
+
+    .card-cover:hover {
+      transform: translateY(-4px) rotate(-0.5deg);
+    }
+
+    .stitch-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 322px;
+      border: 2.5px dashed var(--stitch);
+      border-radius: 18px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .cover-badge {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--accent-dark);
+      border: 1.5px dashed var(--stitch);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .cover-main-title {
+      font-family: 'Marck Script', cursive;
+      font-size: clamp(2.1rem, 5.5vw, 3.1rem);
+      color: #b8144d;
+      text-shadow: 0 3px 12px rgba(255, 255, 255, 0.9);
+      line-height: 1.15;
+      margin: 6px 0;
+    }
+
+    .cover-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #6f2b46;
+    }
+
+    /* Cartoon Red & Blue Cars SVG scene */
+    .cars-scene {
+      width: 100%;
+      max-width: 390px;
+      height: 112px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cars-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .car-red {
+      animation: carBounceRed 2.2s ease-in-out infinite;
+      transform-origin: 110px 72px;
+    }
+
+    .car-blue {
+      animation: carBounceBlue 2.2s ease-in-out infinite;
+      transform-origin: 280px 72px;
+    }
+
+    .love-spark {
+      animation: pulseHeart 1.5s ease-in-out infinite;
+      transform-origin: 195px 46px;
+    }
+
+    @keyframes carBounceRed {
+      0%, 100% { transform: translateX(0px) rotate(0deg); }
+      50% { transform: translateX(12px) rotate(-2deg); }
+    }
+
+    @keyframes carBounceBlue {
+      0%, 100% { transform: translateX(0px) rotate(0deg); }
+      50% { transform: translateX(-12px) rotate(2deg); }
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(0.95); }
+      50% { transform: scale(1.16); }
+    }
+
+    /* Opened 3D Pop-up Card */
+    .card-opened {
+      display: none;
+      width: 100%;
+      background: var(--paper);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 24px 55px rgba(135, 27, 68, 0.24);
+      border: 2px solid rgba(230, 57, 115, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .handmade-card-shell.is-open .card-cover {
+      display: none;
+    }
+
+    .handmade-card-shell.is-open .card-opened {
+      display: block;
+      animation: cardPopOpen 0.42s cubic-bezier(0.2, 1.15, 0.35, 1);
+    }
+
+    @keyframes cardPopOpen {
+      0% { opacity: 0; transform: scale(0.86) rotateX(18deg); }
+      100% { opacity: 1; transform: scale(1) rotateX(0deg); }
+    }
+
+    .opened-inner-stitch {
+      border: 2.5px dashed var(--stitch);
+      border-radius: 20px;
+      padding: 18px 18px 22px;
+      background:
+        radial-gradient(circle at top right, rgba(255, 175, 208, 0.28), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(255, 198, 221, 0.32), transparent 48%),
+        #fffdfa;
+      position: relative;
+    }
+
+    .opened-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* 4 Folding Flaps + Center 3D I LOVE YOU Heart */
+    .flaps-arena {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+      perspective: 900px;
+    }
+
+    .flap-card {
+      background: linear-gradient(145deg, #ffe3ee, #ffc5dc);
+      border: 2px dashed var(--stitch);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: 0 8px 18px rgba(190, 46, 98, 0.14);
+      transform-origin: center;
+      animation: flapUnfold 0.55s cubic-bezier(0.22, 1.25, 0.36, 1) backwards;
+    }
+
+    .flap-card:nth-child(1) { animation-delay: 0.06s; }
+    .flap-card:nth-child(2) { animation-delay: 0.14s; }
+    .flap-card:nth-child(3) { animation-delay: 0.22s; }
+    .flap-card:nth-child(4) { animation-delay: 0.30s; }
+
+    @keyframes flapUnfold {
+      0% { opacity: 0; transform: rotateX(75deg) scale(0.82); }
+      100% { opacity: 1; transform: rotateX(0deg) scale(1); }
+    }
+
+    .flap-text {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #9e1446;
+      line-height: 1.15;
+    }
+
+    .center-3d-heart-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 8px auto 18px;
+      animation: heartPop3D 0.65s cubic-bezier(0.18, 1.3, 0.34, 1) 0.18s backwards;
+    }
+
+    @keyframes heartPop3D {
+      0% { opacity: 0; transform: translateY(24px) scale(0.45) rotate(-10deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    .heart-3d-badge {
+      position: relative;
+      width: 170px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 14px 22px rgba(214, 24, 86, 0.34));
+      animation: floatHeart3D 3s ease-in-out infinite;
+    }
+
+    @keyframes floatHeart3D {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.04); }
+    }
+
+    .heart-3d-badge svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .heart-3d-label {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: 0.8px;
+      text-shadow: 0 2px 6px rgba(120, 9, 44, 0.55);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .love-letter-box {
+      background: #fff9fb;
+      border: 1.5px solid rgba(230, 57, 115, 0.24);
+      border-radius: 18px;
+      padding: 18px 20px;
+      text-align: left;
+    }
+
+    .love-letter-body {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      line-height: 1.42;
+      color: #3a1d29;
+      margin-bottom: 14px;
+    }
+
+    .love-letter-sign {
+      font-family: 'Marck Script', cursive;
+      font-size: 1.5rem;
+      color: var(--accent-dark);
+      text-align: right;
+      margin-bottom: 16px;
+    }
+
+    .letter-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Burst hearts on open */
+    .burst-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+    }
+
+    .burst-heart {
+      position: absolute;
+      font-size: 22px;
+      animation: burstFly 1.25s ease-out forwards;
+    }
+
+    @keyframes burstFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5) rotate(0deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.35) rotate(var(--rot)); }
+    }
+
+    /* Section Headings */
+    .section-head {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Marck Script', cursive;
+      font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+      color: var(--accent-dark);
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .album-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    /* 7 Polaroid cards grid */
+    .album-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .polaroid-wrap {
+      perspective: 1000px;
+      height: 335px;
+    }
+
+    .polaroid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .polaroid-wrap.flipped .polaroid-inner {
+      transform: rotateY(180deg);
+    }
+
+    .polaroid-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 12px 14px;
+      box-shadow: 0 12px 26px rgba(124, 30, 66, 0.14);
+      border: 1.5px dashed rgba(212, 93, 135, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .polaroid-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #fff8fb, #ffe5ef);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .photo-box {
+      position: relative;
+      width: 100%;
+      height: 182px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe9f1, #ffd2e3);
+      border: 1px dashed rgba(212, 93, 135, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-box.has-photo img {
+      display: block;
+    }
+
+    .photo-box.has-photo .photo-placeholder {
+      display: none;
+    }
+
+    /* #6 Сімейна пара — cropped / zoomed framing */
+    .photo-box.cropped-couple img {
+      transform: scale(1.26);
+      object-position: center 28%;
+    }
+
+    .photo-placeholder {
+      text-align: center;
+      padding: 10px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .photo-placeholder .icon {
+      font-size: 1.7rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .polaroid-caption {
+      margin-top: 8px;
+      text-align: left;
+    }
+
+    .polaroid-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .polaroid-title {
+      font-family: 'Caveat', cursive;
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .polaroid-btns {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .btn-mini {
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      border-radius: 10px;
+    }
+
+    .back-note {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      color: #5c253b;
+      line-height: 1.25;
+      padding: 0 6px;
+    }
+
+    /* Envelopes, Reasons, Coupons, Plans */
+    .cards-3 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .envelope-card {
+      background: #fffdf9;
+      border: 2px dashed var(--stitch);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .envelope-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .envelope-icon {
+      font-size: 1.7rem;
+    }
+
+    .envelope-when {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .envelope-msg {
+      display: none;
+      background: #fff3f7;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.4;
+      border-left: 3px solid var(--accent);
+    }
+
+    .envelope-card.open .envelope-msg {
+      display: block;
+      animation: screenReveal 0.28s ease;
+    }
+
+    .reason-box {
+      width: 100%;
+      max-width: 720px;
+      background: rgba(255, 253, 249, 0.95);
+      border: 2px dashed var(--stitch);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .reason-output {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Caveat', cursive;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #8f1442;
+      margin: 10px 0 14px;
+    }
+
+    .coupon-card {
+      background: linear-gradient(150deg, #fffdfd, #ffeef4);
+      border: 2px dashed var(--accent);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+    }
+
+    .coupon-badge {
+      align-self: flex-start;
+      background: #ffe0ec;
+      color: var(--accent-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .coupon-title {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .coupon-card.used {
+      opacity: 0.72;
+      border-style: solid;
+    }
+
+    .plans-panel {
+      width: 100%;
+      max-width: 760px;
+      background: rgba(255, 253, 249, 0.94);
+      border: 2px dashed var(--stitch);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .plan-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #fff7fa;
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .plan-item:hover {
+      background: #ffebf2;
+    }
+
+    .plan-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent-dark);
+      cursor: pointer;
+    }
+
+    .plan-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .screen-footer-nav {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(212, 93, 135, 0.35);
+    }
+
+    @media (max-width: 720px) {
+      .top-nav {
+        padding: 8px 10px;
+      }
+      .step-dots {
+        display: none;
+      }
+      .timer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .flaps-arena {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="watercolor-blobs" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+  </div>
+
+  <div class="kiss-layer" id="kissLayer" aria-hidden="true"></div>
+  <div class="burst-container" id="burstLayer" aria-hidden="true"></div>
+
+  <header class="top-nav">
+    <div class="brand-pill">
+      <span>💖</span>
+      <span>Юлічка &amp; Санічка</span>
+    </div>
+
+    <div class="step-dots" id="stepDots">
+      <button type="button" class="step-dot-btn active" data-go="0">1. Листівка</button>
+      <button type="button" class="step-dot-btn" data-go="1">2. Альбом (7)</button>
+      <button type="button" class="step-dot-btn" data-go="2">3. Конверти</button>
+      <button type="button" class="step-dot-btn" data-go="3">4. Купони</button>
+      <button type="button" class="step-dot-btn" data-go="4">5. Плани</button>
+    </div>
+
+    <div class="nav-arrows">
+      <button type="button" class="btn btn-secondary" id="prevScreenBtn" disabled>← Назад</button>
+      <button type="button" class="btn btn-primary" id="nextScreenBtn">Далі →</button>
+    </div>
+  </header>
+
+  <main class="stage-viewport" id="stageViewport">
+    <!-- SCREEN 0: TIMER + 3D CARD -->
+    <section class="screen active" id="screen-0">
+      <div class="timer-banner">
+        <div class="timer-title">Пів року нашого кохання ✨</div>
+        <div class="timer-sub">Рахуємо кожну мить від 9 червня 2026 року</div>
+        <div class="timer-grid" id="timerGrid">
+          <div class="time-box"><div class="time-num" id="t-months">6</div><div class="time-label">місяців</div></div>
+          <div class="time-box"><div class="time-num" id="t-days">0</div><div class="time-label">днів</div></div>
+          <div class="time-box"><div class="time-num" id="t-hours">0</div><div class="time-label">годин</div></div>
+          <div class="time-box"><div class="time-num" id="t-minutes">0</div><div class="time-label">хвилин</div></div>
+          <div class="time-box"><div class="time-num" id="t-seconds">0</div><div class="time-label">секунд</div></div>
+          <div class="time-box"><div class="time-num" id="t-total-days">183</div><div class="time-label">днів разом</div></div>
+        </div>
+      </div>
+
+      <div class="card-stage">
+        <div class="handmade-card-shell" id="cardShell">
+          <!-- Closed 3D Cover -->
+          <div class="card-cover" id="cardCover" role="button" tabindex="0" aria-label="Відкрити листівку">
+            <div class="stitch-frame">
+              <div class="cover-badge">9 червня — 9 грудня 2026 • Пів року</div>
+
+              <div>
+                <div class="cover-main-title">Улюбленій дівчінкі ❤️</div>
+                <div class="cover-sub">Дуже сильно тебе люблю</div>
+              </div>
+
+              <div class="cars-scene" aria-hidden="true">
+                <svg class="cars-svg" viewBox="0 0 390 112">
+                  <!-- Soft road line -->
+                  <path d="M 35 88 Q 195 76 355 88" fill="none" stroke="#d45d87" stroke-width="2.5" stroke-dasharray="7 6" opacity="0.55" />
+
+                  <!-- Center love spark -->
+                  <g class="love-spark">
+                    <path d="M195 57 C195 57 177 45 177 34 C177 28 182 24 187 24 C191 24 194 27 195 30 C196 27 199 24 203 24 C208 24 213 28 213 34 C213 45 195 57 195 57 Z" fill="#e63973" />
+                  </g>
+
+                  <!-- Cute Red Cartoon Car -->
+                  <g class="car-red">
+                    <rect x="64" y="54" width="76" height="24" rx="10" fill="#ff4d6d" stroke="#8f1430" stroke-width="2.2" />
+                    <path d="M78 54 L88 38 L120 38 L130 54 Z" fill="#ff758f" stroke="#8f1430" stroke-width="2.2" stroke-linejoin="round" />
+                    <path d="M84 51 L91 42 L116 42 L123 51 Z" fill="#d9f2ff" stroke="#8f1430" stroke-width="1.6" />
+                    <circle cx="82" cy="79" r="9.5" fill="#2b2129" stroke="#fff" stroke-width="2" />
+                    <circle cx="82" cy="79" r="3.5" fill="#ffd6e5" />
+                    <circle cx="122" cy="79" r="9.5" fill="#2b2129" stroke="#fff" stroke-width="2" />
+                    <circle cx="122" cy="79" r="3.5" fill="#ffd6e5" />
+                  </g>
+
+                  <!-- Cute Blue Cartoon Car -->
+                  <g class="car-blue">
+                    <rect x="250" y="54" width="76" height="24" rx="10" fill="#4da6ff" stroke="#1b4d89" stroke-width="2.2" />
+                    <path d="M260 54 L270 38 L302 38 L312 54 Z" fill="#7ec0ff" stroke="#1b4d89" stroke-width="2.2" stroke-linejoin="round" />
+                    <path d="M267 51 L274 42 L299 42 L306 51 Z" fill="#fff6d6" stroke="#1b4d89" stroke-width="1.6" />
+                    <circle cx="268" cy="79" r="9.5" fill="#2b2129" stroke="#fff" stroke-width="2" />
+                    <circle cx="268" cy="79" r="3.5" fill="#d6ecff" />
+                    <circle cx="308" cy="79" r="9.5" fill="#2b2129" stroke="#fff" stroke-width="2" />
+                    <circle cx="308" cy="79" r="3.5" fill="#d6ecff" />
+                  </g>
+                </svg>
+              </div>
+
+              <div class="btn btn-primary" id="openCardBtn">Відкрити листівку 💌</div>
+            </div>
+          </div>
+
+          <!-- Opened 3D Pop-up Card -->
+          <div class="card-opened" id="cardOpened">
+            <div class="opened-inner-stitch">
+              <div class="opened-top-bar">
+                <span class="cover-badge">3D Листівка • Пів року разом</span>
+                <button type="button" class="btn btn-secondary" id="closeCardTopBtn">✕ Закрити листівку</button>
+              </div>
+
+              <div class="flaps-arena">
+                <div class="flap-card"><div class="flap-text">Моя Юлічка 🌸</div></div>
+                <div class="flap-card"><div class="flap-text">Ти у мене найкраща 💖</div></div>
+                <div class="flap-card"><div class="flap-text">Найяскравіша зірочка ✨</div></div>
+                <div class="flap-card"><div class="flap-text">Дуже сильно тебе люблю! ❤️</div></div>
+              </div>
+
+              <div class="center-3d-heart-wrap">
+                <div class="heart-3d-badge">
+                  <svg viewBox="0 0 180 160" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="heartGrad3d" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ff6b9d" />
+                        <stop offset="55%" stop-color="#e61e5c" />
+                        <stop offset="100%" stop-color="#9e0b3a" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M90 146 C90 146 16 98 16 49 C16 24 36 10 58 10 C74 10 85 19 90 30 C95 19 106 10 122 10 C144 10 164 24 164 49 C164 98 90 146 90 146 Z" fill="url(#heartGrad3d)" stroke="#fff" stroke-width="3" />
+                  </svg>
+                  <div class="heart-3d-label">I LOVE YOU</div>
+                </div>
+              </div>
+
+              <div class="love-letter-box">
+                <p class="love-letter-body">
+                  Моя любима Юлічка. Сьогодні ми пів року як разом, і я дуже вдячний тобі за кожну мить разом, наші взаємини спогади, приємні моменти. Та за те що ти є. Дуже сильно тебе люблю!
+                </p>
+                <div class="love-letter-sign">З любов'ю, твій Санічка ❤️</div>
+                <div class="letter-actions">
+                  <button type="button" class="btn btn-secondary" id="closeCardBottomBtn">Згорнути листівку</button>
+                  <button type="button" class="btn btn-primary" id="goToAlbumFromLetterBtn">Перейти до альбому →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen-footer-nav">
+          <span style="font-size:0.84rem;font-weight:700;color:var(--muted);">Крок 1 з 5 • Переходи тільки кнопками</span>
+          <button type="button" class="btn btn-primary" data-step-jump="1">До фотоальбому →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 1: 7 POLAROID PHOTO CARDS -->
+    <section class="screen" id="screen-1">
+      <div class="section-head">
+        <h2 class="section-title">Наш фотоальбом (7 спогадів)</h2>
+        <p class="section-desc">Натисни на картку, щоб перевернути її, або завантаж фото з галереї</p>
+      </div>
+
+      <div class="album-toolbar">
+        <button type="button" class="btn btn-primary" id="bulkUploadBtn">🖼️ Завантажити всі 7 фото одразу</button>
+        <input type="file" id="bulkPhotoInput" accept="image/*" multiple hidden />
+        <button type="button" class="btn btn-secondary" id="flipAllBtn">↻ Перевернути всі</button>
+      </div>
+
+      <div class="album-grid" id="albumGrid"></div>
+
+      <div class="screen-footer-nav">
+        <button type="button" class="btn btn-secondary" data-step-jump="0">← Листівка</button>
+        <button type="button" class="btn btn-primary" data-step-jump="2">Далі: Конверти →</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ENVELOPES + REASONS GENERATOR -->
+    <section class="screen" id="screen-2">
+      <div class="section-head">
+        <h2 class="section-title">Відкрий, коли... та причини кохання</h2>
+        <p class="section-desc">Маленькі слова підтримки й тепла для тебе</p>
+      </div>
+
+      <div class="cards-3" id="envelopesGrid"></div>
+
+      <div class="reason-box">
+        <div class="cover-badge" style="margin:0 auto 6px;">Генератор причин</div>
+        <div class="reason-output" id="reasonOutput">Натисни кнопку нижче, щоб прочитати причину ❤️</div>
+        <button type="button" class="btn btn-primary" id="nextReasonBtn">Нова причина 💕</button>
+      </div>
+
+      <div class="screen-footer-nav">
+        <button type="button" class="btn btn-secondary" data-step-jump="1">← Фотоальбом</button>
+        <button type="button" class="btn btn-primary" data-step-jump="3">Далі: Купони →</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: COUPONS (NO CINEMA) -->
+    <section class="screen" id="screen-3">
+      <div class="section-head">
+        <h2 class="section-title">Домашні купони кохання</h2>
+        <p class="section-desc">Затишні моменти для нас удвох без зайвого шуму</p>
+      </div>
+
+      <div class="cards-3" id="couponsGrid"></div>
+
+      <div class="screen-footer-nav">
+        <button type="button" class="btn btn-secondary" data-step-jump="2">← Конверти</button>
+        <button type="button" class="btn btn-primary" data-step-jump="4">Далі: Плани →</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: PLANS CHECKLIST -->
+    <section class="screen" id="screen-4">
+      <div class="section-head">
+        <h2 class="section-title">Наші плани на наступні пів року</h2>
+        <p class="section-desc">Позначай те, що вже втілили або чекаємо з нетерпінням</p>
+      </div>
+
+      <div class="plans-panel" id="plansList"></div>
+
+      <div class="screen-footer-nav">
+        <button type="button" class="btn btn-secondary" data-step-jump="3">← Купони</button>
+        <button type="button" class="btn btn-primary" data-step-jump="0">↺ На початок</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      // Block free scrolling / wheel / touch-swipe / arrow-key scrolling
+      const viewport = document.getElementById('stageViewport');
+
+      window.addEventListener('wheel', function (e) {
+        if (!e.target.closest('.screen')) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      window.addEventListener('touchmove', function (e) {
+        if (!e.target.closest('.screen')) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      window.addEventListener('keydown', function (e) {
+        const blockedKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'PageUp', 'PageDown', 'Home', 'End'];
+        if (blockedKeys.includes(e.code) || blockedKeys.includes(e.key)) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // Decorative kiss stamps around background
+      const kissLayer = document.getElementById('kissLayer');
+      const kissCoords = [
+        { top: '11%', left: '8%', rot: '-16deg', delay: '0s' },
+        { top: '20%', left: '90%', rot: '14deg', delay: '-2s' },
+        { top: '44%', left: '5%', rot: '-8deg', delay: '-4s' },
+        { top: '62%', left: '92%', rot: '18deg', delay: '-1s' },
+        { top: '83%', left: '10%', rot: '-20deg', delay: '-5s' },
+        { top: '78%', left: '84%', rot: '10deg', delay: '-3s' }
+      ];
+      kissCoords.forEach((k) => {
+        const el = document.createElement('div');
+        el.className = 'kiss-stamp';
+        el.textContent = '💋';
+        el.style.top = k.top;
+        el.style.left = k.left;
+        el.style.setProperty('--rot', k.rot);
+        el.style.animationDelay = k.delay;
+        kissLayer.appendChild(el);
+      });
+
+      // Step navigation strictly via buttons
+      const screens = Array.from(document.querySelectorAll('.screen'));
+      const dotBtns = Array.from(document.querySelectorAll('.step-dot-btn'));
+      const prevBtn = document.getElementById('prevScreenBtn');
+      const nextBtn = document.getElementById('nextScreenBtn');
+      let currentStep = 0;
+
+      function goToStep(index) {
+        if (index < 0 || index >= screens.length) return;
+        currentStep = index;
+
+        screens.forEach((scr, idx) => {
+          scr.classList.toggle('active', idx === currentStep);
+          if (idx === currentStep) {
+            scr.scrollTop = 0;
+          }
+        });
+
+        dotBtns.forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === currentStep);
+        });
+
+        prevBtn.disabled = currentStep === 0;
+        nextBtn.disabled = currentStep === screens.length - 1;
+        viewport.scrollTop = 0;
+      }
+
+      dotBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.getAttribute('data-go'));
+          goToStep(target);
+        });
+      });
+
+      prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
+      nextBtn.addEventListener('click', () => goToStep(currentStep + 1));
+
+      document.querySelectorAll('[data-step-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.getAttribute('data-step-jump'));
+          goToStep(target);
+        });
+      });
+
+      // Live timer from June 9, 2026
+      const startDate = new Date(2026, 5, 9, 0, 0, 0); // June is month index 5
+
+      function updateTimer() {
+        const now = new Date();
+        let diffMs = now.getTime() - startDate.getTime();
+        if (diffMs < 0) diffMs = 0;
+
+        const totalSeconds = Math.floor(diffMs / 1000);
+        const totalDays = Math.floor(totalSeconds / 86400);
+
+        let months = (now.getFullYear() - startDate.getFullYear()) * 12 + (now.getMonth() - startDate.getMonth());
+        const anchorDate = new Date(startDate.getFullYear(), startDate.getMonth() + months, startDate.getDate(), startDate.getHours(), startDate.getMinutes(), startDate.getSeconds());
+        if (anchorDate > now) {
+          months -= 1;
+        }
+        if (months < 0) months = 0;
+
+        const lastMonthAnchor = new Date(startDate.getFullYear(), startDate.getMonth() + months, startDate.getDate(), startDate.getHours(), startDate.getMinutes(), startDate.getSeconds());
+        const remAfterMonths = Math.max(0, Math.floor((now.getTime() - lastMonthAnchor.getTime()) / 1000));
+
+        const days = Math.floor(remAfterMonths / 86400);
+        const hours = Math.floor((remAfterMonths % 86400) / 3600);
+        const minutes = Math.floor((remAfterMonths % 3600) / 60);
+        const seconds = remAfterMonths % 60;
+
+        document.getElementById('t-months').textContent = String(months);
+        document.getElementById('t-days').textContent = String(days);
+        document.getElementById('t-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('t-minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('t-seconds').textContent = String(seconds).padStart(2, '0');
+        document.getElementById('t-total-days').textContent = String(totalDays);
+      }
+
+      updateTimer();
+      setInterval(updateTimer, 1000);
+
+      // 3D Handmade Card open & close controls
+      const cardShell = document.getElementById('cardShell');
+      const cardCover = document.getElementById('cardCover');
+      const openCardBtn = document.getElementById('openCardBtn');
+      const closeCardTopBtn = document.getElementById('closeCardTopBtn');
+      const closeCardBottomBtn = document.getElementById('closeCardBottomBtn');
+      const goToAlbumFromLetterBtn = document.getElementById('goToAlbumFromLetterBtn');
+      const burstLayer = document.getElementById('burstLayer');
+
+      function spawnHeartBurst() {
+        const emojis = ['❤️', '💖', '💕', '💋', '✨'];
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+        for (let i = 0; i < 18; i++) {
+          const el = document.createElement('div');
+          el.className = 'burst-heart';
+          el.textContent = emojis[i % emojis.length];
+          const angle = (Math.PI * 2 * i) / 18;
+          const dist = 90 + Math.random() * 140;
+          el.style.left = cx + 'px';
+          el.style.top = cy + 'px';
+          el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+          el.style.setProperty('--dy', Math.sin(angle) * dist - 30 + 'px');
+          el.style.setProperty('--rot', (Math.random() * 90 - 45) + 'deg');
+          burstLayer.appendChild(el);
+          setTimeout(() => el.remove(), 1300);
+        }
+      }
+
+      function openHandmadeCard() {
+        cardShell.classList.add('is-open');
+        spawnHeartBurst();
+      }
+
+      function closeHandmadeCard() {
+        cardShell.classList.remove('is-open');
+      }
+
+      cardCover.addEventListener('click', function () {
+        if (!cardShell.classList.contains('is-open')) {
+          openHandmadeCard();
+        }
+      });
+
+      openCardBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openHandmadeCard();
+      });
+
+      closeCardTopBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeHandmadeCard();
+      });
+
+      closeCardBottomBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeHandmadeCard();
+      });
+
+      goToAlbumFromLetterBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        goToStep(1);
+      });
+
+      // 7 Polaroid cards data
+      const albumData = [
+        {
+          num: 'Картка 01',
+          title: 'Перше фото разом',
+          backNote: 'З цього кадру почалася наша особлива історія 🤍'
+        },
+        {
+          num: 'Картка 02',
+          title: 'Перше фото у відносинах',
+          backNote: 'Офіційно разом і так тепло на душі 💕'
+        },
+        {
+          num: 'Картка 03',
+          title: 'Наша перша прогулянка',
+          backNote: 'Довгі розмови, сміх і відчуття, що час зупинився 🌸'
+        },
+        {
+          num: 'Картка 04',
+          title: 'Ковбаса чи суші?',
+          backNote: 'Вічна дилема, але разом смакує абсолютно все 😋'
+        },
+        {
+          num: 'Картка 05',
+          title: 'Тепер в шлемі',
+          backNote: 'Вітер, дорога і повна довіра один до одного 🏍️❤️'
+        },
+        {
+          num: 'Картка 06',
+          title: 'Сімейна пара',
+          backNote: 'Так по-справжньому і рідно, ніби ми завжди разом 🏡💖',
+          croppedCouple: true
+        },
+        {
+          num: 'Картка 07',
+          title: 'Останнє фото разом',
+          backNote: 'Кожен новий знімок — ще один доказ нашого півріччя ✨'
+        }
+      ];
+
+      const albumGrid = document.getElementById('albumGrid');
+      const cardImageSlots = [];
+
+      albumData.forEach((item, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'polaroid-wrap';
+
+        const inner = document.createElement('div');
+        inner.className = 'polaroid-inner';
+
+        // Front
+        const front = document.createElement('div');
+        front.className = 'polaroid-face';
+
+        const photoBox = document.createElement('div');
+        photoBox.className = 'photo-box' + (item.croppedCouple ? ' cropped-couple' : '');
+
+        const img = document.createElement('img');
+        img.alt = item.title;
+
+        const placeholder = document.createElement('div');
+        placeholder.className = 'photo-placeholder';
+        placeholder.innerHTML = `<span class="icon">📷</span><span>${item.title}</span><div style="font-size:0.72rem;opacity:0.8;margin-top:2px;">Натисни, щоб обрати фото</div>`;
+
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = 'image/*';
+        fileInput.hidden = true;
+
+        function setPhotoFromFile(file) {
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            img.src = ev.target.result;
+            photoBox.classList.add('has-photo');
+          };
+          reader.readAsDataURL(file);
+        }
+
+        fileInput.addEventListener('change', function (e) {
+          if (e.target.files && e.target.files[0]) {
+            setPhotoFromFile(e.target.files[0]);
+          }
+        });
+
+        photoBox.addEventListener('click', function (e) {
+          e.stopPropagation();
+          fileInput.click();
+        });
+
+        cardImageSlots.push(setPhotoFromFile);
+
+        const caption = document.createElement('div');
+        caption.className = 'polaroid-caption';
+        caption.innerHTML = `<div class="polaroid-num">${item.num}</div><div class="polaroid-title">${item.title}</div>`;
+
+        const btns = document.createElement('div');
+        btns.className = 'polaroid-btns';
+
+        const uploadBtn = document.createElement('button');
+        uploadBtn.type = 'button';
+        uploadBtn.className = 'btn btn-secondary btn-mini';
+        uploadBtn.textContent = 'Фото 📷';
+        uploadBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          fileInput.click();
+        });
+
+        const flipBtn = document.createElement('button');
+        flipBtn.type = 'button';
+        flipBtn.className = 'btn btn-primary btn-mini';
+        flipBtn.textContent = 'Перевернути ↻';
+        flipBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          wrap.classList.toggle('flipped');
+        });
+
+        btns.appendChild(uploadBtn);
+        btns.appendChild(flipBtn);
+
+        front.appendChild(photoBox);
+        front.appendChild(fileInput);
+        front.appendChild(caption);
+        front.appendChild(btns);
+
+        // Back
+        const back = document.createElement('div');
+        back.className = 'polaroid-face polaroid-back';
+        back.innerHTML = `
+          <div style="font-size:1.6rem;">💌</div>
+          <div class="polaroid-title">${item.title}</div>
+          <p class="back-note">${item.backNote}</p>
+        `;
+
+        const backBtn = document.createElement('button');
+        backBtn.type = 'button';
+        backBtn.className = 'btn btn-secondary btn-mini';
+        backBtn.style.flex = '0 0 auto';
+        backBtn.textContent = 'Назад до фото ↺';
+        backBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          wrap.classList.remove('flipped');
+        });
+        back.appendChild(backBtn);
+
+        inner.appendChild(front);
+        inner.appendChild(back);
+        wrap.appendChild(inner);
+        albumGrid.appendChild(wrap);
+      });
+
+      // Bulk upload up to 7 photos at once
+      const bulkUploadBtn = document.getElementById('bulkUploadBtn');
+      const bulkPhotoInput = document.getElementById('bulkPhotoInput');
+      bulkUploadBtn.addEventListener('click', function () {
+        bulkPhotoInput.click();
+      });
+      bulkPhotoInput.addEventListener('change', function (e) {
+        const files = Array.from(e.target.files || []);
+        files.slice(0, 7).forEach((file, index) => {
+          if (cardImageSlots[index]) {
+            cardImageSlots[index](file);
+          }
+        });
+        bulkPhotoInput.value = '';
+      });
+
+      // Flip all cards
+      const flipAllBtn = document.getElementById('flipAllBtn');
+      flipAllBtn.addEventListener('click', function () {
+        const wraps = Array.from(document.querySelectorAll('.polaroid-wrap'));
+        const anyNotFlipped = wraps.some((w) => !w.classList.contains('flipped'));
+        wraps.forEach((w) => w.classList.toggle('flipped', anyNotFlipped));
+      });
+
+      // Envelopes ("Відкрий, коли...")
+      const envelopesData = [
+        {
+          icon: '🌧️',
+          when: 'Відкрий, коли сумно або втомлена',
+          msg: 'Заплющ очі й уяви, як я міцно тебе обіймаю. Ти не сама — я поруч, підтримаю і зроблю усе, щоб на твоєму лиці знову з’явилася усмішка.'
+        },
+        {
+          icon: '✨',
+          when: 'Відкрий, коли хочеш відчути мою любов',
+          msg: 'Я ціную кожну хвилину з тобою, кожен погляд і кожне слово. За ці пів року ти стала для мене найріднішою людиною.'
+        },
+        {
+          icon: '😂',
+          when: 'Відкрий, коли потрібно посміхнутися',
+          msg: 'Пам’ятаєш, як ми вибираємо між ковбасою та суші? З тобою навіть найпростіші дні перетворюються на найкращі пригоди!'
+        }
+      ];
+
+      const envelopesGrid = document.getElementById('envelopesGrid');
+      envelopesData.forEach((env) => {
+        const card = document.createElement('div');
+        card.className = 'envelope-card';
+        card.innerHTML = `
+          <div>
+            <div class="envelope-top">
+              <span class="envelope-icon">${env.icon}</span>
+              <div class="envelope-when">${env.when}</div>
+            </div>
+            <div class="envelope-msg" style="margin-top:10px;">${env.msg}</div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-mini">Відкрити конверт ✉️️</button>
+        `;
+        const btn = card.querySelector('button');
+        btn.addEventListener('click', function () {
+          const isOpen = card.classList.toggle('open');
+          btn.textContent = isOpen ? 'Сховати лист ↑' : 'Відкрити конверт ✉️️';
+        });
+        envelopesGrid.appendChild(card);
+      });
+
+      // Reasons generator
+      const reasons = [
+        'За твою щиру усмішку, яка робить світ теплішим.',
+        'За те, як затишно й спокійно поруч із тобою.',
+        'За наші спільні жарти, спогади й моменти лише для нас.',
+        'За твою ніжність, турботу й відкрите серце.',
+        'За те, що навіть у тихому селі з тобою завжди яскраво й цікаво.',
+        'За кожен із 6 місяців, які ми пройшли разом пліч-о-пліч.'
+      ];
+      let reasonIdx = 0;
+      const reasonOutput = document.getElementById('reasonOutput');
+      document.getElementById('nextReasonBtn').addEventListener('click', function () {
+        reasonIdx = (reasonIdx + 1) % reasons.length;
+        reasonOutput.textContent = reasons[reasonIdx];
+      });
+
+      // Cozy home coupons (no cinema)
+      const couponsData = [
+        {
+          badge: 'КУПОН №1',
+          title: 'Затишний вечір вдома з чаєм, смаколиками та улюбленим серіалом ☕📺'
+        },
+        {
+          badge: 'КУПОН №2',
+          title: 'Безлімітні теплі обійми та довга розмова перед сном 🤗❤️'
+        },
+        {
+          badge: 'КУПОН №3',
+          title: 'Вечір повного відпочинку для тебе — я беру турботи на себе ✨'
+        }
+      ];
+
+      const couponsGrid = document.getElementById('couponsGrid');
+      couponsData.forEach((c) => {
+        const card = document.createElement('div');
+        card.className = 'coupon-card';
+        card.innerHTML = `
+          <div>
+            <span class="coupon-badge">${c.badge}</span>
+            <div class="coupon-title" style="margin-top:8px;">${c.title}</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-mini">Активувати купон 🎟️</button>
+        `;
+        const btn = card.querySelector('button');
+        btn.addEventListener('click', function () {
+          card.classList.toggle('used');
+          const used = card.classList.contains('used');
+          btn.textContent = used ? 'Активовано ✓' : 'Активувати купон 🎟️';
+        });
+        couponsGrid.appendChild(card);
+      });
+
+      // Plans checklist
+      const plansData = [
+        'Відсвяткувати ще не один місяць і річницю разом',
+        'Зробити ще більше крутих фото й поїздок удвох',
+        'Влаштувати ще багато затишних домашніх вечорів',
+        'Збудувати й здійснити наші спільні мрії та плани'
+      ];
+
+      const plansList = document.getElementById('plansList');
+      plansData.forEach((planText, i) => {
+        const label = document.createElement('label');
+        label.className = 'plan-item';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        if (i === 0) {
+          cb.checked = true;
+          label.classList.add('done');
+        }
+        const span = document.createElement('span');
+        span.style.fontWeight = '700';
+        span.textContent = planText;
+
+        cb.addEventListener('change', function () {
+          label.classList.toggle('done', cb.checked);
+        });
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        plansList.appendChild(label);
+      });
+    })();
+  </script>
+</body>
+</html>
